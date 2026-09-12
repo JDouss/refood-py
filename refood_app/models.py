@@ -72,8 +72,12 @@ class AlSal(models.Model):
 
 class Checkout(models.Model):
     fecha_salida = models.DateTimeField()
-    peso = models.FloatField()
+    peso = models.FloatField(default=0)
     benef = models.ForeignKey('Benef', on_delete=models.CASCADE)
+    tupper_entrada = models.IntegerField(default=0)
+    tupper_salida = models.IntegerField(default=0)
+    asistencia = models.BooleanField(default=False)
+    incidencia = models.CharField(max_length=1000,default='')
 
     def __str__(self):
         return f"Checkout de {self.benef.nombre_representante} el {self.fecha_salida.strftime('%Y-%m-%d %H:%M')}"

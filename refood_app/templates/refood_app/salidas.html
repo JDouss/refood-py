@@ -35,9 +35,18 @@
               </fieldset>
 
               <fieldset>
-                <legend>Numero de Tuppers</legend>
+                <legend>Numero de Tuppers de entrada</legend>
+                <p>Numero de tuppers entregados por el beneficiario a su llegada</p>
                 <div class="form-group">
-                  {{ form.num_tuppers }}
+                  {{ form.num_tuppers_entrada }}
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Numero de Tuppers de salida</legend>
+                <p>Numero de tuppers entregados al beneficiario en este dia</p>
+                <div class="form-group">
+                  {{ form.num_tuppers_salida }}
                 </div>
               </fieldset>
 
@@ -48,6 +57,23 @@
                   {{ form.fecha_salida }}
                 </div>
               </fieldset>
+
+              <fieldset>
+                <legend>Asistencia al voluntariado</legend>
+                <p>SIndicar si se el beneficario a participado en la actividad de voluntariado</p>
+                <div class="form-group">
+                  {{ form.asistencia }}
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Incidencia</legend>
+                <p>Indicar si se ha producido una incidencia con este beneficiario</p>
+                <div class="form-group">
+                  {{ form.incidencia }}
+                </div>
+              </fieldset>
+
             </div>
 
             <!-- Columna derecha: botón -->

@@ -6,7 +6,7 @@ from django.db.models.functions import TruncDate, ExtractWeekDay
 from datetime import datetime, timedelta, date
 
 from .forms import MenuPrincipalForm,EntradasForm,SalidasForm
-from .models import AlEnt,Donante,TipoAl,AlSal,Benef
+from .models import AlEnt,Donante,TipoAl,AlSal,Benef,Checkout
 from .data_utils import get_all_entries_data_for_frontend, get_overall_statistics_data # Importar las nuevas funciones
 
 @login_required
@@ -70,7 +70,26 @@ def salidas(request):
                     benef=beneficiario,
                     al_ent=al_ent
                 )
+
+            tuppers_entrada = form.cleaned_data['num_tuppers_entrada']
+            tuppers_salida = form.cleaned_data['num_tuppers_salida']
+            asistencia = form.cleaned_data['asistencia']
+            incidencia = form.cleaned_data['incidencia']
+
+            Checkout.objects.create(
+                fecha_salida=fecha_salida,
+                benef = beneficiario,
+                tupper_entrada = tuppers_entrada,
+                tupper_salida = tuppers_salida,
+                asistencia = asistencia,
+                incidencia = incidencia
+            )
+
             return redirect('salidas')
+
+        else:
+            # Si form.is_valid() da False, imprime los errores en consola para depurar
+            print(form.errors)
 
     form = SalidasForm()
     return render(request, 'refood_app/salidas.html', {
